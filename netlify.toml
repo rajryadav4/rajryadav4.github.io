@@ -1,29 +1,11 @@
-# Static site with no build step. These settings override the ones in the Netlify UI.
+# The site moved to GitHub Pages: https://rajryadav4.github.io
+# Netlify only redirects there now, so old links (on resumes already sent) keep working.
 [build]
   publish = "."
-  command = "echo 'Static site: no build step'"
-
-# Repo-only files are not part of the site.
-[[redirects]]
-  from = "/CLAUDE.md"
-  to = "/404"
-  status = 404
-  force = true
+  command = "echo 'Redirect only'"
 
 [[redirects]]
-  from = "/README.md"
-  to = "/404"
-  status = 404
-  force = true
-
-[[redirects]]
-  from = "/netlify.toml"
-  to = "/404"
-  status = 404
-  force = true
-
-[[redirects]]
-  from = "/docs/*"
-  to = "/404"
-  status = 404
+  from = "/*"
+  to = "https://rajryadav4.github.io/:splat"
+  status = 301
   force = true

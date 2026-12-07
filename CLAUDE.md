@@ -1,45 +1,56 @@
 # Raj Ranjit Yadav – Portfolio Website
 
 Personal portfolio for Raj Ranjit Yadav (MS CS @ Northeastern, Seattle).
-Live at https://rajranjityadav.netlify.app, hosted on Netlify. Source: github.com/rajryadav4/rajranjityadav-portfolio
-(private). Once the repo is linked in Netlify, every push to `main` deploys, so "publish" means commit + push.
+Live at **https://rajryadav4.github.io**, hosted on GitHub Pages from the `main` branch of
+`github.com/rajryadav4/rajryadav4.github.io` (public). "Publish" means commit + push; Pages updates in about a minute.
+
+**The address is exactly `https://rajryadav4.github.io`.** Never publish the site under a subpath or a version
+(`/v2`, `/new`, `/rajranjityadav-portfolio`, …). A redesign replaces `index.html` in place at the root.
+The old Netlify site (`rajranjityadav.netlify.app`) only 301-redirects here (`netlify.toml`).
 
 ## Structure
-- `index.html`: the entire site. HTML, CSS (in `<style>`), and JS (in `<script>` at the bottom) all live in this one file. No build step, no framework.
-- `assets/raj_ranjit_yadav_resume.pdf` (lowercase): the resume every "Resume" link opens. To update the resume, replace this file and keep the same file name. Master copy: `~/Documents/Resumes/universal/Raj_Ranjit_Yadav_Resume.pdf`.
-- `assets/projects/`: real result screenshots shown in the featured build cards (`.shot` frames). Only use genuine output, with no personal data, company names from applications, or machine names.
-- There is no `og-image.png` yet, and no `og:image` tag.
-- `netlify.toml`: deploy settings (publish `.`, no build) and 404s for repo-only files (`CLAUDE.md`, `README.md`, `netlify.toml`, `docs/`). Add any new repo-only file there too.
-- `README.md`: the GitHub readme (badges, featured builds, how it's built). Keep it in step with the site.
-- `docs/`: screenshots used only by the README (light and dark). Not served on the site. Retake them from the live site when the hero or featured cards change.
+- `index.html`: the entire site. HTML, CSS (in `<style>`) and JS (in `<script>` at the bottom) in one file. No build step, no framework.
+- `.nojekyll`: tells GitHub Pages to serve the files as they are.
+- `assets/raj_ranjit_yadav_resume.pdf` (lowercase): the resume every "Résumé" link opens. Replace it and keep the name.
+  Master copy: `~/Documents/Resumes/universal/Raj_Ranjit_Yadav_Resume.pdf`.
+- `netlify.toml`: only the redirect from the old Netlify address. Don't put site settings in it.
+- `README.md` + `docs/`: the GitHub readme and its screenshots. Retake the screenshots when the hero or the Work section changes.
+- Repo files (`CLAUDE.md`, `README.md`, `docs/`) are public on GitHub Pages too, so never put anything private in them.
 
 ## Page sections (in order, by id)
-`#top` hero (headline, counting stats, interactive terminal, "Current quest" card) →
-skills marquee → `#story` (01) → `#work` (02) → `#projects` (03) → `#skills` (04) →
-`#education` (05) → `#hobbies` (06) → `#contact` CTA → footer.
+Sticky header (Work, Experience, Skills, Contact, Résumé) → `#top` hero (name, summary, credentials strip, interactive terminal) →
+`#work` (three cards with snippets, then a list of other projects) → `#experience` (Industry / Education / Leadership) →
+`#skills` (filterable tools; clicking one lists where it was used) → `#research` (paper, awards, certifications) → `#contact` → footer.
+
+## Snippets, not screenshots
+Raj asked for no full screenshots of projects (Dec 2026). Each featured card shows a small snippet built in HTML/CSS
+(`.snip`) that restates one real result from the project's live site or evaluation: Pre-Mortem's checkpoint decision
+(✓/✗ per check, DENIED, 47% → 207%), WANDERERS' Barnard's Star motion (10.55″/yr measured vs 10.39″/yr Gaia),
+CrimeRadar's backtest (1.54 vs 0.99 crimes per trip, 36% fewer). Every number in a snippet must come from the real output.
 
 ## Interactive terminal (hero)
-- The markup is in `.portrait` > `.term`; buttons are in `#termKeys` with `data-cmd` attributes.
-- Command outputs are in the `commands` object in the "Interactive terminal" script block.
-- To add a command, add a button with a new `data-cmd` and a matching key in `commands`.
-- Fun facts rotate from the `facts` array.
-- The intro sequence auto-runs `whoami` and then `python automate.py` on page load.
+- Markup: `.term`; buttons in `#termKeys` with `data-cmd` attributes; outputs in the `commands` object.
+- To add a command, add a button with a new `data-cmd` and a matching key in `commands`. Fun facts rotate from `facts`.
+- The intro auto-runs `whoami` and then `python automate.py`.
+
+## Skills explorer
+The `W` (places) and `S` (skills) arrays in the "Skills explorer" script. Each skill lists only projects or jobs that really used it,
+and each place points at an element id on the page (`w-…` for work, `x-…` for experience).
 
 ## Style rules
-- Colors are CSS variables on `:root`, with dark-mode overrides under `@media (prefers-color-scheme: dark)` and `:root[data-theme="dark"]`. Always add new colors as variables in all three places.
-- Fonts: Plus Jakarta Sans (body and headings) and Instrument Serif italic (the gradient accent words, `em.serif`).
-- Accent gradient: `--grad` (blue `--accent` to purple `--accent2`).
-- Respect `prefers-reduced-motion` for any new animation.
-- Keep the site mobile-friendly. Check that nothing scrolls sideways at a 390px width.
+- Light only (Raj's choice, Dec 2026): no dark mode, no theme toggle. Colors are CSS variables on `:root`; add new ones there.
+- Fonts: Newsreader (headings, big numbers), IBM Plex Sans (text), IBM Plex Mono (labels, meta, stacks, terminal).
+- Calm, résumé-like layout: paper background, thin rules, one accent. No gradients, glows, emoji or stock illustrations.
+- Respect `prefers-reduced-motion`. Check that nothing scrolls sideways at 390px.
 
 ## Content rules
-- All facts must match the resume (`assets/raj_ranjit_yadav_resume.pdf`). Never invent metrics, employers, or results.
-- Exception: Job Hunter (featured build 02) is not on the resume yet. Its numbers come from its own README and dashboard (15+ sources, 9,476 postings scanned in the 10 Nov 2026 run, 75%+ ATS check). Its repo is private, so the card links to a demo request and to Job Match Assistant.
-- Key verified numbers: 300+ documents migrated, 1,000+ attributes mapped, 97% faster validation (5–6 hours → ~10 minutes), 750+ job postings ingested, 700+ jobs ranked, 4.0 GPA, 3,000+ expo attendees, 30+ volunteers.
-- The phone number is intentionally left off the site.
-- Featured builds link to their public repos (preMORTEM, job-match-assistant). Small builds still point to the GitHub profile (github.com/rajryadav4).
+- Facts come from the master resume bank (`~/job-hunter/skill/raj-jd-resume-tailor/references/master-resume-bank.md`). Never invent metrics, employers or results.
+- Featured work (Dec 2026): Pre-Mortem (3rd place, Breaking Barriers @ FYUZ 2026, AWS), WANDERERS (Local finalist, NASA Space Apps 2026,
+  five-person team), CrimeRadar (CS 5200, team of three, Raj built the backend and AI). Write "3rd place" and "Local finalist" exactly.
+- Job Hunter is not listed (Raj, Dec 2026).
+- The phone number stays off the site.
 
 ## Workflow
 1. Make the change.
-2. Preview by opening `index.html` in a browser (`open index.html` on macOS), or `python3 -m http.server` in this folder.
-3. Commit with a clear message and `git push`. Netlify deploys in about a minute.
+2. Preview: `python3 -m http.server` in this folder, then open http://localhost:8000.
+3. Raj commits and pushes himself (Claude gives him the git commands). GitHub Pages deploys in about a minute.
