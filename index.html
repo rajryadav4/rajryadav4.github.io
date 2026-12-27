@@ -125,50 +125,49 @@
   .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 2.2rem; }
   .sec-head p.intro { margin: .7rem 0 0; color: var(--muted); max-width: 34rem; }
 
-  /* Work */
-  .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem; display: flex; flex-direction: column; min-width: 0; transition: border-color .2s, box-shadow .3s; }
-  .card:hover { border-color: var(--line-2); }
+  /* Work: project cards */
+  .proj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .proj { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; transition: border-color .2s, box-shadow .3s; }
+  .proj:hover { border-color: var(--line-2); box-shadow: 0 18px 36px -30px rgba(27,32,51,.45); }
   .flash { border-color: var(--accent) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
-  .card h3 { font-family: var(--sans); font-weight: 600; font-size: 1.1rem; line-height: 1.3; letter-spacing: -0.005em; margin: 1.1rem 0 .3rem; }
+  .proj-media { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper-2); border-bottom: 1px solid var(--line); }
+  .proj-media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .5s var(--ease); }
+  .proj:hover .proj-media img { transform: scale(1.02); }
+  .proj-body { display: flex; flex-direction: column; flex: 1; padding: 1.25rem 1.3rem 1.3rem; min-width: 0; }
+  .proj h3 { font-family: var(--sans); font-weight: 600; font-size: 1.15rem; line-height: 1.3; letter-spacing: -0.005em; margin: 0 0 .3rem; }
   .meta { font: .76rem/1.5 var(--mono); color: var(--muted); margin: 0; }
-  .card p.desc { margin: .7rem 0 0; font-size: .94rem; color: var(--body); }
-  .stack { font: .74rem/1.6 var(--mono); color: var(--muted); margin: 0; padding-top: 1rem; margin-top: auto; }
-  .card-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.1rem; margin-top: .9rem; font-size: .9rem; }
-  .card-links button.text-link { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-  .signin { margin: .7rem 0 0; font-size: .8rem; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .45rem; }
+  .proj p.desc { margin: .7rem 0 0; font-size: .94rem; color: var(--body); }
+  .stack { font: .74rem/1.6 var(--mono); color: var(--muted); margin: 0; padding-top: .9rem; }
+  .proj-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; padding-top: 1.1rem; }
+  .pbtn { display: inline-flex; align-items: center; gap: .45rem; height: 2.3rem; padding: 0 .95rem; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); font: 500 .86rem/1 var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; transition: border-color .15s, background .15s; }
+  .pbtn:hover { border-color: var(--ink); }
+  .pbtn svg { width: .9rem; height: .9rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .pbtn svg .fill { fill: currentColor; stroke: none; }
+  .pbtn-dark { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .pbtn-dark:hover { background: #2c3350; }
+  .proj-more { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin: .8rem 0 0; font-size: .86rem; }
+  .signin { margin: .8rem 0 0; font-size: .8rem; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .45rem; }
   .signin code { font: .76rem var(--mono); background: var(--paper-2); color: var(--ink); padding: .08rem .35rem; border-radius: 4px; }
   .copy-btn { font: 500 .74rem var(--sans); padding: .15rem .55rem; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); cursor: pointer; }
   .copy-btn:hover { border-color: var(--ink); }
-  .tag { display: inline-block; font: 500 .62rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: .26rem .4rem; border-radius: 4px; border: 1px solid var(--line-2); color: var(--muted); margin-left: .4rem; vertical-align: .15em; }
-
-  /* Snippets: small readouts of real results */
-  .snip { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: .85rem .9rem; font: .74rem/1.55 var(--mono); color: var(--body); min-height: 8.6rem; display: flex; flex-direction: column; justify-content: center; gap: .5rem; }
-  .snip .src { color: var(--faint); font-size: .66rem; letter-spacing: .04em; text-transform: uppercase; }
-  .checks { display: flex; flex-wrap: wrap; gap: .25rem; }
-  .checks span { padding: .1rem .38rem; border-radius: 4px; border: 1px solid var(--line-2); background: var(--card); white-space: nowrap; }
-  .checks .no { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-  .checks .na { color: var(--faint); border-style: dashed; }
-  .verdict { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .6rem; }
-  .verdict b { font-weight: 500; color: var(--deny); letter-spacing: .06em; }
-  .bars { display: grid; gap: .45rem; }
-  .bars div { display: grid; grid-template-columns: 5.8rem minmax(0, 1fr) 3.6rem; align-items: center; gap: .5rem; }
-  .bars i { display: block; height: .42rem; border-radius: 99px; background: var(--line-2); }
-  .bars .fast i { background: var(--ok); }
-  .bars .t { text-align: right; color: var(--ink); }
-  .snip-foot { color: var(--muted); }
-  .track svg { width: 100%; height: 3.2rem; display: block; color: var(--ink); }
-  .track-nums { display: flex; flex-wrap: wrap; gap: .2rem 1rem; }
-  .track-nums b { font-weight: 500; color: var(--ink); }
   .award { display: inline-block; font: 500 .66rem/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; padding: .3rem .45rem; border-radius: 4px; background: var(--ink); color: var(--paper); margin-left: .5rem; vertical-align: .2em; }
-
-  /* Other projects */
-  .others { margin-top: 2.5rem; border-top: 1px solid var(--line-2); }
-  .other { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) minmax(0, 15rem) auto; gap: .4rem 1.5rem; align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--line); border-radius: 6px; }
-  .other h3 { font-family: var(--sans); font-weight: 600; font-size: .98rem; }
-  .other p { margin: 0; color: var(--body); font-size: .92rem; }
-  .other .stack { padding: 0; margin: 0; }
-  .other a { font-size: .88rem; white-space: nowrap; }
+  /* The first card runs the full width: picture left, text right */
+  .proj-wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .proj-wide .proj-media { aspect-ratio: auto; min-height: 100%; border-bottom: 0; border-right: 1px solid var(--line); }
+  .proj-wide .proj-body { padding: 1.6rem 1.7rem; justify-content: center; }
+  .proj-wide h3 { font-size: 1.4rem; }
+  .proj-wide .proj-actions { margin-top: 0; }
+  /* Drawn panels where no screenshot exists */
+  .proj-art { display: grid; place-items: center; padding: 1.2rem; background: var(--paper); overflow: visible; }
+  .art-toxic, .art-flow { width: min(100%, 24rem); display: flex; flex-direction: column; gap: .65rem; font: .78rem/1.5 var(--mono); color: var(--body); }
+  .art-src { color: var(--faint); font-size: .66rem; letter-spacing: .04em; text-transform: uppercase; }
+  .art-input { border: 1px solid var(--line-2); background: var(--card); border-radius: 8px; padding: .55rem .7rem; color: var(--faint); }
+  .art-labels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
+  .art-labels span { border: 1px solid var(--line-2); background: var(--card); border-radius: 6px; padding: .3rem .4rem; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .art-foot { color: var(--muted); }
+  .art-flow ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; counter-reset: s; }
+  .art-flow li { counter-increment: s; display: flex; align-items: center; gap: .6rem; border: 1px solid var(--line-2); background: var(--card); border-radius: 8px; padding: .45rem .7rem; color: var(--ink); }
+  .art-flow li::before { content: counter(s); display: grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: .66rem; flex: none; }
 
   /* Video dialog */
   .vid { width: min(92vw, 60rem); padding: 0; border: 0; border-radius: 14px; background: var(--video-bg); overflow: hidden; }
@@ -260,9 +259,9 @@
   @media (max-width: 1000px) {
     .hero-grid, .skills { grid-template-columns: 1fr; }
     .skill-panel { position: static; }
-    .work-grid { grid-template-columns: 1fr 1fr; }
-    .other { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) auto; }
-    .other .stack { display: none; }
+    .proj-wide { grid-template-columns: 1fr; }
+    .proj-wide .proj-media { aspect-ratio: 16 / 10; border-right: 0; border-bottom: 1px solid var(--line); }
+    .proj-wide .proj-body { padding: 1.25rem 1.3rem 1.3rem; }
   }
   @media (max-width: 760px) {
     .shell { width: min(calc(100% - 2rem), var(--shell)); }
@@ -273,9 +272,12 @@
     .nav .nav-x { display: none; }
     .top-cta { padding: 0 .7rem; height: 2.2rem; font-size: .8rem; }
     .creds { grid-template-columns: 1fr 1fr; row-gap: 1.1rem; }
-    .work-grid { grid-template-columns: 1fr; }
-    .other { grid-template-columns: minmax(0, 1fr) auto; }
-    .other p { grid-column: 1 / -1; grid-row: 2; }
+    .proj-grid { grid-template-columns: 1fr; }
+    .proj-wide h3 { font-size: 1.15rem; }
+    .proj-body { padding: 1.1rem 1.1rem 1.2rem; }
+    .proj-actions { gap: .4rem; }
+    .pbtn { padding: 0 .75rem; font-size: .82rem; gap: .35rem; }
+    .art-labels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .group { grid-template-columns: 1fr; gap: .9rem; }
     .entry { grid-template-columns: 2.4rem minmax(0, 1fr); }
     .entry .when { grid-column: 2; grid-row: 2; padding-top: .35rem; }
@@ -350,113 +352,99 @@
       <div class="sec-head reveal">
         <div>
           <p class="label eyebrow">Work</p>
-          <h2 class="sec-title" id="workTitle">Selected work</h2>
-          <p class="intro">My most recent and most advanced work. Each snippet is a real result from the project.</p>
+          <h2 class="sec-title" id="workTitle">Projects</h2>
+          <p class="intro">The projects on my résumé, with live demos, code and videos where they exist.</p>
         </div>
       </div>
 
-      <div class="work-grid reveal">
-        <article class="card" id="w-premortem">
-          <div class="snip" aria-label="Pre-Mortem checkpoint decision on the Rogers 2022 change: registry and guardrail passed, twin, risk and policy failed, denied. Core load would go from 47 to 207 percent.">
-            <span class="src">Live demo · Rogers 2022 change</span>
-            <div class="checks"><span>✓ registry</span><span>✓ guardrail</span><span class="no">✗ twin</span><span class="no">✗ risk</span><span class="no">✗ policy</span><span class="na">approval</span><span>✓ audit</span></div>
-            <div class="verdict"><b>DENIED</b><span>core load 47% → 207%</span></div>
-          </div>
-          <h3>Pre-Mortem<span class="award">3rd place</span></h3>
-          <p class="meta">Breaking Barriers @ FYUZ 2026 · AWS · team</p>
-          <p class="desc">Multi-agent AI that diagnoses network faults and proposes fixes, but every agent call has to pass one checkpoint first: guardrails, a digital twin, a risk score, Cedar policy, human approval, and audit.</p>
-          <p class="stack">Python · AWS Lambda · Bedrock AgentCore · Cedar · IAM</p>
-          <div class="card-links">
-            <a class="text-link" href="https://premortem-one.vercel.app/#/" target="_blank" rel="noopener">Live demo ↗</a>
-            <a class="text-link" id="pmWatch" href="https://youtu.be/hvyUwNxniSE" target="_blank" rel="noopener">Watch demo ▸</a>
-            <a class="text-link" href="https://github.com/rajryadav4/preMORTEM" target="_blank" rel="noopener">Code ↗</a>
-          </div>
-          <p class="signin">Sign in: <code>noc@demo</code> / <code>premortem</code> <button type="button" class="copy-btn" data-copy="premortem" aria-label="Copy the demo password">Copy</button></p>
-        </article>
-
-        <article class="card" id="w-wanderers">
-          <div class="snip track" aria-label="WANDERERS measured Barnard's Star moving 170 arcseconds between 2010 and 2026: 10.55 arcseconds a year, against 10.39 in the Gaia DR3 catalogue.">
-            <span class="src">Live demo · Barnard's Star, 2010 → 2026</span>
-            <svg viewBox="0 0 280 56" aria-hidden="true">
-              <line x1="16" y1="44" x2="264" y2="12" stroke="currentColor" stroke-opacity=".18" stroke-dasharray="2 4"/>
-              <g fill="currentColor">
-                <circle cx="16" cy="44" r="3.2" fill-opacity=".25"/><circle cx="78" cy="36" r="3.2" fill-opacity=".35"/><circle cx="94" cy="34" r="3.2" fill-opacity=".4"/>
-                <circle cx="110" cy="32" r="3.2" fill-opacity=".45"/><circle cx="126" cy="30" r="3.2" fill-opacity=".5"/><circle cx="141" cy="28" r="3.2" fill-opacity=".55"/>
-                <circle cx="157" cy="26" r="3.2" fill-opacity=".6"/><circle cx="172" cy="24" r="3.2" fill-opacity=".65"/><circle cx="188" cy="22" r="3.2" fill-opacity=".7"/>
-                <circle cx="203" cy="20" r="3.2" fill-opacity=".75"/><circle cx="218" cy="18" r="3.2" fill-opacity=".8"/><circle cx="248" cy="14" r="3.6" fill-opacity=".9"/><circle cx="264" cy="12" r="4"/>
-              </g>
-              <text x="16" y="56" font-size="9" fill="currentColor" fill-opacity=".55" font-family="IBM Plex Mono, monospace">2010</text>
-              <text x="264" y="30" font-size="9" fill="currentColor" fill-opacity=".55" font-family="IBM Plex Mono, monospace" text-anchor="end">2026</text>
-            </svg>
-            <div class="track-nums"><span>measured <b>10.55″/yr</b></span><span>Gaia DR3 <b>10.39″/yr</b></span></div>
-          </div>
-          <h3>WANDERERS<span class="award">Local finalist</span></h3>
-          <p class="meta">NASA Space Apps 2026 · five-person team</p>
-          <p class="desc">Finds objects moving across the infrared sky in real NASA data. Our pipeline streamed 28.3 billion NEOWISE detections from NASA’s public AWS S3 data and ranked 3,426 movers that Gaia doesn’t explain.</p>
-          <p class="stack">Python · pandas · Astropy · AWS S3 · JavaScript · GitHub Actions</p>
-          <div class="card-links">
-            <a class="text-link" href="https://rajryadav4.github.io/wanderers/" target="_blank" rel="noopener">Live site ↗</a>
-            <a class="text-link" href="https://github.com/kneha07/WANDERERS" target="_blank" rel="noopener">Code ↗</a>
-          </div>
-        </article>
-
-        <article class="card" id="w-crimeradar">
-          <div class="snip" aria-label="CrimeRadar backtest on the trips where the route changed: the usual route passed 1.54 real walker crimes per trip, the recommended route 0.99, 36 percent fewer.">
-            <span class="src">Backtest · next 12 months of real reports</span>
-            <div class="bars">
-              <div><span>usual route</span><i style="width:100%"></i><span class="t">1.54</span></div>
-              <div class="fast"><span>our route</span><i style="width:64%"></i><span class="t">0.99</span></div>
+      <div class="proj-grid reveal">
+        <article class="proj proj-wide" id="w-crimeradar">
+          <a class="proj-media" href="https://rajryadav4.github.io/crimeradar-demo/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="assets/projects/crimeradar-1200.webp" srcset="assets/projects/crimeradar-640.webp 640w, assets/projects/crimeradar-1200.webp 1200w" sizes="(max-width: 760px) 100vw, (max-width: 1000px) 100vw, 40rem" width="1200" height="750" loading="lazy" decoding="async" alt="">
+          </a>
+          <div class="proj-body">
+            <h3>CrimeRadar<span class="award">2nd Place</span></h3>
+            <p class="meta">IBM x BeMyApp AI Builders Challenge · $3,000 · 2nd of 107 projects · team of 3</p>
+            <p class="desc">An AI public safety platform that picks the safest reasonable walking or cycling route in Seattle from ~229,000 police reports; in a backtest, its routes passed 36% fewer real crimes. I built the backend and AI, including a number checker that caught 98% of corrupted answers from the local IBM Granite 4 model with zero false alarms.</p>
+            <p class="stack">Python · FastAPI · DuckDB · dbt · Docker · IBM Granite 4</p>
+            <div class="proj-actions">
+              <a class="pbtn pbtn-dark" href="https://rajryadav4.github.io/crimeradar-demo/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5 3h8v8M13 3 3 13"/></svg>Live demo</a>
+              <a class="pbtn" href="https://github.com/Trevorkaaya21/crimeradar" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4"/></svg>GitHub</a>
+              <a class="pbtn" href="https://youtu.be/lA3VZBZ5Tf0" target="_blank" rel="noopener" data-yt="lA3VZBZ5Tf0" data-title="CrimeRadar project video"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="fill" d="M5 3.2v9.6L12.8 8z"/></svg>YouTube</a>
             </div>
-            <span class="snip-foot">36% fewer crimes per trip · +1.5 min</span>
-          </div>
-          <h3>CrimeRadar</h3>
-          <p class="meta">CS 5200 · team of three · I built the backend and AI</p>
-          <p class="desc">Picks the safest reasonable walking or cycling route in Seattle for the hour you travel, from a risk model on ~229,000 police reports. Includes parking risk, a fact-checked trip assistant, and a survival mode for emergencies.</p>
-          <p class="stack">Python · FastAPI · DuckDB · dbt · scikit-learn · Ollama</p>
-          <div class="card-links">
-            <a class="text-link" href="https://rajryadav4.github.io/crimeradar-demo/" target="_blank" rel="noopener">Live demo ↗</a>
-            <a class="text-link" href="https://github.com/Trevorkaaya21/crimeradar" target="_blank" rel="noopener">Code ↗</a>
+            <p class="proj-more"><a class="text-link" href="https://github.com/Trevorkaaya21/crimeradar-ai-builders" target="_blank" rel="noopener">Challenge build ↗</a><a class="text-link" href="https://crimeradar-0dvf.onrender.com/docs" target="_blank" rel="noopener">Live API ↗</a></p>
           </div>
         </article>
-      </div>
 
-      <div class="others reveal" aria-label="Other projects">
-        <div class="other" id="w-aws">
-          <h3>AWS cloud deployments</h3>
-          <p>Undergraduate cloud coursework: web apps on EC2 and Elastic Beanstalk, assets in S3, Amazon RDS databases, and Lambda functions.</p>
-          <span class="stack">EC2 · Elastic Beanstalk · S3 · RDS · Lambda</span>
-          <span></span>
-        </div>
-        <div class="other" id="w-jobmatch">
-          <h3>Job Match Assistant</h3>
-          <p>Ranks 700+ postings against my resume by meaning, with a local Llama 3.2 for skill gaps.</p>
-          <span class="stack">PostgreSQL · pgvector · Ollama</span>
-          <a class="text-link" href="https://github.com/rajryadav4/job-match-assistant" target="_blank" rel="noopener">Code ↗</a>
-        </div>
-        <div class="other" id="w-toxic">
-          <h3>Toxic Comment Classifier</h3>
-          <p>A Bidirectional LSTM that scores six kinds of toxicity at once, served in Gradio.</p>
-          <span class="stack">TensorFlow · Keras · NLP</span>
-          <a class="text-link" href="https://github.com/rajryadav4" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-        <div class="other" id="w-smarttask">
-          <h3>Smart Task Manager</h3>
-          <p>A .NET Web API and React app with JWT login and role-based access.</p>
-          <span class="stack">C# · EF Core · React</span>
-          <a class="text-link" href="https://github.com/rajryadav4" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-        <div class="other" id="w-accident">
-          <h3>Accident Detection &amp; Rescue</h3>
-          <p>Detects a likely crash and sends the GPS location to emergency contacts. Published at ICHISS-2024.</p>
-          <span class="stack">Java · Android · Firebase</span>
-          <a class="text-link" href="https://github.com/rajryadav4" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-        <div class="other" id="w-books">
-          <h3>Book Recommender</h3>
-          <p>A React and .NET app serving recommendations from a relational catalog.</p>
-          <span class="stack">C# · .NET · React · SQL</span>
-          <a class="text-link" href="https://github.com/rajryadav4" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
+        <article class="proj" id="w-wanderers">
+          <a class="proj-media" href="https://rajryadav4.github.io/wanderers/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="assets/projects/wanderers-1200.webp" srcset="assets/projects/wanderers-640.webp 640w, assets/projects/wanderers-1200.webp 1200w" sizes="(max-width: 760px) 100vw, (max-width: 1000px) 50vw, 36rem" width="1200" height="750" loading="lazy" decoding="async" alt="">
+          </a>
+          <div class="proj-body">
+            <h3>WANDERERS<span class="award">Local Finalist</span></h3>
+            <p class="meta">NASA Space Apps 2026 · team of 5</p>
+            <p class="desc">Finds objects moving across the infrared sky in real NASA data. Our Python pipeline streamed 28.3 billion NEOWISE detections from NASA’s public AWS S3 data and ranked 3,426 movers that Gaia doesn’t explain, backed by 230+ offline tests.</p>
+            <p class="stack">Python · pandas · Astropy · AWS S3 · JavaScript · GitHub Actions</p>
+            <div class="proj-actions">
+              <a class="pbtn pbtn-dark" href="https://rajryadav4.github.io/wanderers/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5 3h8v8M13 3 3 13"/></svg>Live demo</a>
+              <a class="pbtn" href="https://github.com/kneha07/WANDERERS" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4"/></svg>GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj" id="w-premortem">
+          <a class="proj-media" href="https://premortem-one.vercel.app/#/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="assets/projects/premortem-1200.webp" srcset="assets/projects/premortem-640.webp 640w, assets/projects/premortem-1200.webp 1200w" sizes="(max-width: 760px) 100vw, (max-width: 1000px) 50vw, 36rem" width="1200" height="750" loading="lazy" decoding="async" alt="">
+          </a>
+          <div class="proj-body">
+            <h3>Pre-Mortem<span class="award">3rd Place</span></h3>
+            <p class="meta">Breaking Barriers @ FYUZ 2026 · with AWS · team</p>
+            <p class="desc">Governed multi-agent AI. Our team’s agents diagnose network faults and propose safe fixes, and every model, tool and agent call first passes one AWS Lambda checkpoint: Bedrock Guardrails, a digital twin, a risk score, Cedar policy, human approval and audit.</p>
+            <p class="stack">Python · AWS Lambda · Bedrock AgentCore · Strands · Cedar · IAM</p>
+            <div class="proj-actions">
+              <a class="pbtn pbtn-dark" href="https://premortem-one.vercel.app/#/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5 3h8v8M13 3 3 13"/></svg>Live demo</a>
+              <a class="pbtn" href="https://github.com/rajryadav4/preMORTEM" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4"/></svg>GitHub</a>
+              <a class="pbtn" href="https://youtu.be/hvyUwNxniSE" target="_blank" rel="noopener" data-yt="hvyUwNxniSE" data-title="Pre-Mortem project demo video"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="fill" d="M5 3.2v9.6L12.8 8z"/></svg>YouTube</a>
+            </div>
+            <p class="signin">Demo sign-in: <code>noc@demo</code> / <code>premortem</code> <button type="button" class="copy-btn" data-copy="premortem" aria-label="Copy the demo password">Copy</button></p>
+          </div>
+        </article>
+
+        <article class="proj" id="w-toxic">
+          <div class="proj-media proj-art" aria-hidden="true">
+            <div class="art-toxic">
+              <span class="art-src">Gradio · score a comment</span>
+              <span class="art-input">Type a comment…</span>
+              <div class="art-labels"><span>toxic</span><span>severe toxic</span><span>obscene</span><span>threat</span><span>insult</span><span>identity hate</span></div>
+              <span class="art-foot">Bidirectional LSTM · 6 sigmoid outputs</span>
+            </div>
+          </div>
+          <div class="proj-body">
+            <h3>Toxic Comment Classifier</h3>
+            <p class="meta">Multi-label NLP · TensorFlow/Keras</p>
+            <p class="desc">A Bidirectional LSTM that scores a comment on six toxicity labels at once, trained on the Jigsaw dataset with a 200,000-token vectorizer and a cached tf.data pipeline, then served in a Gradio web app.</p>
+            <p class="stack">Python · TensorFlow/Keras · tf.data · Gradio</p>
+          </div>
+        </article>
+
+        <article class="proj" id="w-jobmatch">
+          <div class="proj-media proj-art" aria-hidden="true">
+            <div class="art-flow">
+              <span class="art-src">Pipeline</span>
+              <ol><li>Job postings API</li><li>PostgreSQL</li><li>pgvector</li><li>Llama 3.2</li></ol>
+              <span class="art-foot">750+ postings loaded · 700+ ranked</span>
+            </div>
+          </div>
+          <div class="proj-body">
+            <h3>Job Match Assistant</h3>
+            <p class="meta">Job market analytics · 2026</p>
+            <p class="desc">An ETL pipeline that loads 750+ job postings into PostgreSQL and ranks 700+ of them against my résumé with embeddings and pgvector, with a local Llama 3.2 for skill-gap analysis and a Streamlit dashboard of skill demand and salaries.</p>
+            <p class="stack">Python · PostgreSQL · pgvector · Docker · Ollama · Streamlit</p>
+            <div class="proj-actions">
+              <a class="pbtn" href="https://github.com/rajryadav4/job-match-assistant" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4"/></svg>GitHub</a>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -574,7 +562,7 @@
     <div class="shell">
       <div class="sec-head reveal"><div><p class="label eyebrow">Research &amp; recognition</p><h2 class="sec-title" id="resTitle">On the record</h2></div></div>
       <div class="two reveal">
-        <article class="paper">
+        <article class="paper" id="r-accident">
           <p class="meta">ICHISS-2024 · Dec 2024 · co-author</p>
           <h3>IoT Based Automatic Accident Detection &amp; Rescue System Using GPS</h3>
           <p class="desc">A sensor and Android system that detects a likely crash and sends the vehicle’s GPS location to emergency contacts.</p>
@@ -610,9 +598,9 @@
   </section>
 </main>
 
-<dialog class="vid" id="vid" aria-label="Pre-Mortem project demo video">
+<dialog class="vid" id="vid" aria-label="Project video">
   <div class="vid-frame" id="vidFrame"></div>
-  <div class="vid-bar"><a href="https://youtu.be/hvyUwNxniSE" target="_blank" rel="noopener">Open on YouTube ↗</a><button type="button" id="vidClose" autofocus>Close</button></div>
+  <div class="vid-bar"><a id="vidOpen" href="https://www.youtube.com/@RajYadav-wj5di" target="_blank" rel="noopener">Open on YouTube ↗</a><button type="button" id="vidClose" autofocus>Close</button></div>
 </dialog>
 
 <footer class="foot">
@@ -668,41 +656,34 @@
   // Skills explorer
   (function () {
     var W = {
-      premortem: ['Pre-Mortem', 'Hackathon · 3rd place · 2026', 'w-premortem'],
+      crimeradar: ['CrimeRadar', '2nd Place, IBM x BeMyApp · 2026', 'w-crimeradar'],
       wanderers: ['WANDERERS', 'NASA Space Apps · 2026', 'w-wanderers'],
-      crimeradar: ['CrimeRadar', 'CS 5200 · 2026', 'w-crimeradar'],
+      premortem: ['Pre-Mortem', 'Hackathon · 3rd Place · 2026', 'w-premortem'],
       ltm: ['LTM, Software Engineer', 'Job · 2025–26', 'x-ltm'],
       jlr: ['Jaguar Land Rover India, IT Intern', 'Job · 2024', 'x-jlr'],
       jobmatch: ['Job Match Assistant', 'Project · 2026', 'w-jobmatch'],
-      awsdeploy: ['AWS cloud deployments', 'Undergraduate', 'w-aws'],
       toxic: ['Toxic Comment Classifier', 'Project', 'w-toxic'],
-      smarttask: ['Smart Task Manager', 'Project', 'w-smarttask'],
-      accident: ['Accident Detection & Rescue', 'Project · published', 'w-accident'],
-      books: ['Book Recommender', 'Project', 'w-books']
+      accident: ['Accident Detection & Rescue', 'Paper · ICHISS-2024', 'r-accident']
     };
     var S = [
       ['Python', 'data', ['premortem', 'wanderers', 'crimeradar', 'ltm', 'jlr', 'jobmatch', 'toxic']],
-      ['AWS', 'cloud', ['premortem', 'wanderers', 'awsdeploy']],
-      ['AWS Lambda', 'cloud', ['premortem', 'awsdeploy']],
+      ['AWS', 'cloud', ['premortem', 'wanderers']],
+      ['AWS Lambda', 'cloud', ['premortem']],
       ['Bedrock AgentCore', 'cloud', ['premortem']],
       ['Cedar', 'cloud', ['premortem']],
       ['IAM', 'cloud', ['premortem']],
-      ['Amazon S3', 'cloud', ['wanderers', 'awsdeploy']],
-      ['EC2 & RDS', 'cloud', ['awsdeploy']],
+      ['Amazon S3', 'cloud', ['wanderers']],
       ['GitHub Actions', 'cloud', ['wanderers', 'crimeradar']],
       ['Docker', 'cloud', ['crimeradar', 'jobmatch']],
       ['Azure DevOps CI/CD', 'cloud', ['ltm']],
       ['Power Automate', 'cloud', ['jlr']],
       ['FastAPI', 'backend', ['crimeradar']],
-      ['C#', 'backend', ['ltm', 'smarttask', 'books']],
-      ['.NET', 'backend', ['ltm', 'smarttask', 'books']],
-      ['REST APIs', 'backend', ['crimeradar', 'ltm', 'smarttask', 'books', 'jobmatch']],
+      ['C#', 'backend', ['ltm']],
+      ['.NET', 'backend', ['ltm']],
+      ['REST APIs', 'backend', ['crimeradar', 'ltm', 'jobmatch']],
       ['JavaScript', 'backend', ['wanderers']],
-      ['React', 'backend', ['smarttask', 'books']],
-      ['EF Core', 'backend', ['smarttask']],
-      ['JWT auth', 'backend', ['smarttask']],
       ['Java / Android', 'backend', ['accident']],
-      ['SQL', 'data', ['ltm', 'smarttask', 'books']],
+      ['SQL', 'data', ['ltm', 'crimeradar', 'jobmatch']],
       ['DuckDB', 'data', ['crimeradar']],
       ['dbt', 'data', ['crimeradar']],
       ['PostgreSQL', 'data', ['jobmatch']],
@@ -764,25 +745,31 @@
     pick(0);
   })();
 
-  // Demo video in a dialog (loads nothing from YouTube until opened)
+  // Project videos in a dialog (loads nothing from YouTube until opened)
   (function () {
-    var dlg = document.getElementById('vid'), frame = document.getElementById('vidFrame'), btn = document.getElementById('pmWatch');
-    if (!dlg || !dlg.showModal || !btn) return;
-    btn.addEventListener('click', function (e) {
-      e.preventDefault();
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/hvyUwNxniSE?autoplay=1&rel=0&playsinline=1';
-      f.title = 'Pre-Mortem project demo video';
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.referrerPolicy = 'strict-origin-when-cross-origin';
-      f.allowFullscreen = true;
-      frame.replaceChildren(f);
-      dlg.showModal();
+    var dlg = document.getElementById('vid'), frame = document.getElementById('vidFrame'), open = document.getElementById('vidOpen'), last = null;
+    if (!dlg || !dlg.showModal) return;
+    document.querySelectorAll('a[data-yt]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        last = btn;
+        var id = btn.getAttribute('data-yt'), title = btn.getAttribute('data-title') || 'Project video';
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+        f.title = title;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.allowFullscreen = true;
+        frame.replaceChildren(f);
+        dlg.setAttribute('aria-label', title);
+        open.href = btn.href;
+        dlg.showModal();
+      });
     });
     function close() { dlg.close(); }
     document.getElementById('vidClose').addEventListener('click', close);
     dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
-    dlg.addEventListener('close', function () { frame.replaceChildren(); btn.focus(); });
+    dlg.addEventListener('close', function () { frame.replaceChildren(); if (last) last.focus(); });
   })();
 
   // Copy buttons
@@ -840,7 +827,7 @@
         await out(['done in about 10 minutes, 97% less time'], 'ok');
       },
       'ls projects/': async function () {
-        await out(['pre-mortem/   multi-agent AI on AWS · 3rd place, FYUZ 2026', 'wanderers/    28.3B NASA detections · NASA Space Apps finalist', 'crimeradar/   safer Seattle routes · 36% fewer crimes', 'job-match/    semantic ranking of 700+ postings', 'toxic/        BiLSTM, six labels'], 'out', 90);
+        await out(['crimeradar/   safer Seattle routes · 2nd Place, IBM AI Builders', 'wanderers/    28.3B NASA detections · NASA Space Apps finalist', 'pre-mortem/   multi-agent AI on AWS · 3rd Place, FYUZ 2026', 'toxic/        BiLSTM, six labels', 'job-match/    semantic ranking of 700+ postings'], 'out', 90);
       },
       'fun-fact': async function () { await out(facts[factIndex % facts.length], 'hi'); factIndex++; },
       'hire-me': async function () {

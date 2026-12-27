@@ -19,14 +19,17 @@ The old Netlify site (`rajranjityadav.netlify.app`) only 301-redirects here (`ne
 
 ## Page sections (in order, by id)
 Sticky header (Work, Experience, Skills, Contact, Résumé) → `#top` hero (name, summary, credentials strip, interactive terminal) →
-`#work` (three cards with snippets, then a list of other projects) → `#experience` (Industry / Education / Leadership) →
+`#work` (Projects: five cards, CrimeRadar full width, then a two-column grid) → `#experience` (Industry / Education / Leadership) →
 `#skills` (filterable tools; clicking one lists where it was used) → `#research` (paper, awards, certifications) → `#contact` → footer.
 
-## Snippets, not screenshots
-Raj asked for no full screenshots of projects (Dec 2026). Each featured card shows a small snippet built in HTML/CSS
-(`.snip`) that restates one real result from the project's live site or evaluation: Pre-Mortem's checkpoint decision
-(✓/✗ per check, DENIED, 47% → 207%), WANDERERS' Barnard's Star motion (10.55″/yr measured vs 10.39″/yr Gaia),
-CrimeRadar's backtest (1.54 vs 0.99 crimes per trip, 36% fewer). Every number in a snippet must come from the real output.
+## Project cards
+Raj asked for modern project cards (Dec 26, 2026; this replaces the earlier "snippets, not screenshots" rule). Each card in `#work`
+(`.proj`) has a picture, a 2–3 line description, a stack line and buttons (`.pbtn`) for Live demo, GitHub and YouTube, each only
+when a real link exists. A `data-yt` attribute on a YouTube button opens the video in the page's dialog.
+- Pictures are screenshots of the live demos in `assets/projects/` as WebP, 1200×750 and 640×400 (`cwebp -q 78 -resize 1200 750`).
+- Where no screenshot exists (Toxic Comment Classifier, Job Match Assistant), the picture slot is a small panel drawn in HTML/CSS
+  (`.proj-art`) that shows only real facts. Swap in a real screenshot when Raj has one.
+- Only the projects on Raj's current résumés, in this order: CrimeRadar, WANDERERS, Pre-Mortem, Toxic Comment Classifier, Job Match Assistant.
 
 ## Interactive terminal (hero)
 - Markup: `.term`; buttons in `#termKeys` with `data-cmd` attributes; outputs in the `commands` object.
@@ -45,8 +48,10 @@ and each place points at an element id on the page (`w-…` for work, `x-…` fo
 
 ## Content rules
 - Facts come from the master resume bank (`~/job-hunter/skill/raj-jd-resume-tailor/references/master-resume-bank.md`). Never invent metrics, employers or results.
-- Featured work (Dec 2026): Pre-Mortem (3rd place, Breaking Barriers @ FYUZ 2026, AWS), WANDERERS (Local finalist, NASA Space Apps 2026,
-  five-person team), CrimeRadar (CS 5200, team of three, Raj built the backend and AI). Write "3rd place" and "Local finalist" exactly.
+- Projects (Dec 26, 2026): CrimeRadar (2nd Place, $3,000, of 107 projects, IBM x BeMyApp AI Builders Challenge; team of three; Raj built
+  the backend and AI; Trevor did the data pipeline, the Granite switch and Ready Check, Purvesha built Juno and the interface), WANDERERS
+  (Local Finalist, NASA Space Apps 2026, five-person team), Pre-Mortem (3rd Place, Breaking Barriers @ FYUZ 2026 with AWS; say "team",
+  never Raj's own role), Toxic Comment Classifier, Job Match Assistant. Write "2nd Place", "3rd Place" and "Local Finalist", never "won" alone.
 - Job Hunter is not listed (Raj, Dec 2026).
 - The phone number stays off the site.
 
